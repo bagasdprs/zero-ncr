@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: zeroncr_mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: zeroncr_db
+      MYSQL_USER: admin_zeroncr
+      MYSQL_PASSWORD: root
+    volumes:
+      - zeroncr_mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:alpine
+    container_name: zeroncr_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - zeroncr_redis_data:/data
+
+volumes:
+  zeroncr_mysql_data:
+  zeroncr_redis_data:
